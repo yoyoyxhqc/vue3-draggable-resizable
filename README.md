@@ -1,11 +1,34 @@
+# vue3-draggable-resizable-next
+
+> **维护续作说明**：本包是 [a7650/vue3-draggable-resizable](https://github.com/a7650/vue3-draggable-resizable) 的维护续作。原版自 2023 年后停更，本包在其 MIT 协议下继续维护，API 与原版保持兼容。
+>
+> 与原版的差异：
+> - 构建从 Vue CLI 4 迁到 Vite 6（ES + UMD，vue 为 peerDependency）
+> - **缩放（resize）时也能吸附参考线**（原版只有拖拽能吸附，见原仓库 issue #119）
+> - 类型声明（.d.ts）修复并随包发布
+> - 修复 `lockAspectRatio` 关闭时手柄被强制为角部逻辑的问题
+>
+> **从原包迁移**：只需把导入路径的包名改掉，组件名与 CSS 路径不变：
+>
+> ```diff
+> -import Vue3DraggableResizable from 'vue3-draggable-resizable'
+> -import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css'
+> +import Vue3DraggableResizable from 'vue3-draggable-resizable-next'
+> +import 'vue3-draggable-resizable-next/dist/Vue3DraggableResizable.css'
+> ```
+>
+> 感谢原作者 a7650（ZZP）的开源工作。License: MIT，保留原版权声明，见 [LICENSE](LICENSE)。
+
+---
+
 <p align="center"><img src="https://github.com/a7650/vue3-draggable-resizable/blob/main/docs/logo.png" alt="logo"></p>
 
 <h1 align="center">Vue3DraggableResizable</h1>
 <div align="center">
 
-[![npm version](https://badge.fury.io/js/vue3-draggable-resizable.svg)](https://www.npmjs.com/package/vue3-draggable-resizable)
+[![npm version](https://badge.fury.io/js/vue3-draggable-resizable-next.svg)](https://www.npmjs.com/package/vue3-draggable-resizable-next)
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE.md)
-[![npm](https://img.shields.io/npm/dt/vue3-draggable-resizable.svg?style=flat-square)](https://www.npmjs.com/package/vue3-draggable-resizable)
+[![npm](https://img.shields.io/npm/dt/vue3-draggable-resizable-next.svg?style=flat-square)](https://www.npmjs.com/package/vue3-draggable-resizable-next)
 [![vue version](https://img.shields.io/badge/vue_version->=3-brightgreen.svg?style=flat-square)](https://github.com/a7650/vue3-draggable-resizable)
 
 </div>
@@ -36,7 +59,7 @@
 ### Usage
 
 ```bash
-$ npm install vue3-draggable-resizable
+$ npm install vue3-draggable-resizable-next
 ```
 
 Register the Vue3DraggableResizable
@@ -45,9 +68,9 @@ Register the Vue3DraggableResizable
 // >main.js
 import { createApp } from 'vue'
 import App from './App.vue'
-import Vue3DraggableResizable from 'vue3-draggable-resizable'
+import Vue3DraggableResizable from 'vue3-draggable-resizable-next'
 //default styles
-import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css'
+import 'vue3-draggable-resizable-next/dist/Vue3DraggableResizable.css'
 
 // You will have a global component named "Vue3DraggableResizable"
 createApp(App)
@@ -60,9 +83,9 @@ You can also use it separately within the component
 ```js
 // >component.js
 import { defineComponent } from 'vue'
-import Vue3DraggableResizable from 'vue3-draggable-resizable'
+import Vue3DraggableResizable from 'vue3-draggable-resizable-next'
 //default styles
-import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css'
+import 'vue3-draggable-resizable-next/dist/Vue3DraggableResizable.css'
 
 export default defineComponent({
   components: { Vue3DraggableResizable }
@@ -103,9 +126,9 @@ Here is a complete example of using "vue-template"
 
 <script>
 import { defineComponent } from 'vue'
-import Vue3DraggableResizable from 'vue3-draggable-resizable'
+import Vue3DraggableResizable from 'vue3-draggable-resizable-next'
 //default styles
-import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css'
+import 'vue3-draggable-resizable-next/dist/Vue3DraggableResizable.css'
 export default defineComponent({
   components: { Vue3DraggableResizable },
   data() {
@@ -518,12 +541,12 @@ This can be used as follows.
 
 <script>
 import { defineComponent } from 'vue'
-import Vue3DraggableResizable from 'vue3-draggable-resizable'
+import Vue3DraggableResizable from 'vue3-draggable-resizable-next'
 // This component is not exported by default
 // If you used "app.use(Vue3DraggableResizable)"，then you don't need to import it, you can use it directly.
-import { DraggableContainer } from 'vue3-draggable-resizable'
+import { DraggableContainer } from 'vue3-draggable-resizable-next'
 //default styles
-import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css'
+import 'vue3-draggable-resizable-next/dist/Vue3DraggableResizable.css'
 export default defineComponent({
   components: { Vue3DraggableResizable, DraggableContainer }
 })

@@ -1,8 +1,8 @@
 {
-  "name": "vue3-draggable-resizable",
-  "version": "1.6.1",
+  "name": "vue3-draggable-resizable-next",
+  "version": "2.0.0",
   "private": false,
-  "description": "[Vue3 Component] 拖拽缩放并具有自动吸附对齐、参考线等功能",
+  "description": "[Vue3 Component] 拖拽缩放、自动吸附对齐、参考线 —— a7650/vue3-draggable-resizable 的维护续作 (maintained fork)",
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run build:dts",
@@ -20,19 +20,24 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/a7650/vue3-draggable-resizable.git"
+    "url": "git+https://github.com/yoyoyxhqc/vue3-draggable-resizable.git"
   },
   "bugs": {
-    "url": "https://github.com/a7650/vue3-draggable-resizable/issues"
+    "url": "https://github.com/yoyoyxhqc/vue3-draggable-resizable/issues"
   },
-  "homepage": "https://github.com/a7650/vue3-draggable-resizable",
+  "homepage": "https://github.com/yoyoyxhqc/vue3-draggable-resizable#readme",
   "keywords": [
     "vue3",
+    "vue",
     "component",
     "draggable",
     "resizable",
+    "snap",
+    "reference-line",
     "拖拽",
-    "吸附对齐"
+    "缩放",
+    "吸附对齐",
+    "参考线"
   ],
   "main": "dist/vue3-draggable-resizable.umd.cjs",
   "module": "dist/vue3-draggable-resizable.js",
@@ -51,6 +56,11 @@
     "./dist/Vue3DraggableResizable.css": "./dist/Vue3DraggableResizable.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
   ]
 }
