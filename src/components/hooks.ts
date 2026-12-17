@@ -13,6 +13,7 @@ import {
   ReferenceLineMap,
   ResizingHandle
 } from './types'
+import { snapResizeRect, ResizeEdge } from './snap'
 
 type HandleEvent = MouseEvent | TouchEvent
 
@@ -394,7 +395,8 @@ export function initResizeHandle(
   limitProps: ReturnType<typeof initLimitSizeAndMethods>,
   parentSize: ReturnType<typeof initParent>,
   props: any,
-  emit: any
+  emit: any,
+  containerProvider: ContainerProvider | null = null
 ) {
   const { setWidth, setHeight, setLeft, setTop } = limitProps
   const { width, height, left, top, aspectRatio } = containerProps
@@ -416,6 +418,7 @@ export function initResizeHandle(
   let tmpAspectRatio = 1
   let idx0 = ''
   let idx1 = ''
+  let referenceLineMap: ReferenceLineMap | null = null
   const documentElement = document.documentElement
   const resizeHandleDrag = (e: HandleEvent) => {
     e.preventDefault()
@@ -439,17 +442,42 @@ export function initResizeHandle(
         }
       }
     }
+    // Candidate rect before limits, so the moving edge can snap to
+    // reference lines the same way dragging does (issue #119).
+    let candidate = { x: lstX, y: lstY, w: lstW, h: lstH }
+    const edges: ResizeEdge[] = []
     if (idx0 === 't') {
-      setHeight(lstH - deltaY)
-      setTop(lstY - (height.value - lstH))
+      candidate.h = lstH - deltaY
+      candidate.y = lstY + deltaY
+      edges.push('t')
     } else if (idx0 === 'b') {
-      setHeight(lstH + deltaY)
+      candidate.h = lstH + deltaY
+      edges.push('b')
     }
     if (idx1 === 'l') {
-      setWidth(lstW - deltaX)
-      setLeft(lstX - (width.value - lstW))
+      candidate.w = lstW - deltaX
+      candidate.x = lstX + deltaX
+      edges.push('l')
     } else if (idx1 === 'r') {
-      setWidth(lstW + deltaX)
+      candidate.w = lstW + deltaX
+      edges.push('r')
+    }
+    if (referenceLineMap !== null && containerProvider) {
+      const snapped = snapResizeRect(candidate, edges, referenceLineMap)
+      candidate = snapped.rect
+      containerProvider.setMatchedLine(snapped.matchedLine)
+    }
+    if (idx0 === 't' || idx0 === 'b') {
+      setHeight(candidate.h)
+      if (idx0 === 't') {
+        setTop(lstY - (height.value - lstH))
+      }
+    }
+    if (idx1 === 'l' || idx1 === 'r') {
+      setWidth(candidate.w)
+      if (idx1 === 'l') {
+        setLeft(lstX - (width.value - lstW))
+      }
     }
     emit('resizing', {
       x: left.value,
@@ -475,6 +503,16 @@ export function initResizeHandle(
     // document.documentElement.removeEventListener('mouseup', resizeHandleUp)
     removeEvent(documentElement, MOVE_HANDLES, resizeHandleDrag)
     removeEvent(documentElement, UP_HANDLES, resizeHandleUp)
+    referenceLineMap = null
+    if (containerProvider) {
+      containerProvider.updatePosition(containerProps.id, {
+        x: left.value,
+        y: top.value,
+        w: width.value,
+        h: height.value
+      })
+      containerProvider.setMatchedLine(null)
+    }
   }
   const resizeHandleDown = (e: HandleEvent, handleType: ResizingHandle) => {
     if (!props.resizable) return
@@ -483,7 +521,7 @@ export function initResizeHandle(
     setResizing(true)
     idx0 = handleType[0]
     idx1 = handleType[1]
-    if (aspectRatio.value) {
+    if (props.lockAspectRatio && aspectRatio.value) {
       if (['tl', 'tm', 'ml', 'bl'].includes(handleType)) {
         idx0 = 't'
         idx1 = 'l'
@@ -524,6 +562,13 @@ export function initResizeHandle(
     lstPageX = lstPagePosition[0]
     lstPageY = lstPagePosition[1]
     tmpAspectRatio = aspectRatio.value
+    if (containerProvider && !containerProvider.disabled.value) {
+      referenceLineMap = getReferenceLineMap(
+        containerProvider,
+        parentSize,
+        containerProps.id
+      )
+    }
     emit('resize-start', {
       x: left.value,
       y: top.value,

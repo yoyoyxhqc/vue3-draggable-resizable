@@ -1,0 +1,1 @@
+{"compilerOptions":{"declaration":true,"declarationDir":"dist","emitDeclarationOnly":true,"moduleResolution":"node","rootDir":"src"},"exclude":["node_modules","dist","src/App.vue","src/main.ts"],"extends":"./tsconfig.json","include":["src/index.ts","src/components/**/*.ts"]}
